@@ -23,7 +23,7 @@
 <body>
   <main class="shell">
     <header><div><p class="eyebrow">Offline • Robotics Practice</p><h1>Robotics Lab Quiz</h1><p class="sub">10 real component-photo questions + 10 robotics theory questions. Choose an option, change it any time, and navigate at your own pace.</p></div><div class="badge">20 questions</div></header>
-    <section class="progress-card" aria-label="Quiz progress"><div class="progress-row"><span id="step">Question 1 of 20</span><span id="scoreText">0 answered</span></div><div class="bar"><span id="bar"></span></div></section>
+    <section class="progress-card" aria-label="Quiz progress"><div class="progress-row"><span id="step">Question 1 of 20</span><span id="timer">20 seconds</span><span id="scoreText">0 answered</span></div><div class="bar"><span id="bar"></span></div></section>
     <section class="card" id="app" aria-live="polite"></section>
   </main>
 <script>
@@ -79,19 +79,41 @@ const webPhotos = {
   'jumper-wires':{src:'images/jumper-wires.jpg'}, 'arduino-iso':{src:'images/arduino-iso.jpg'},
   'l298-chip':{src:'images/l298-chip.jpg'}, pushbutton:{src:'images/pushbutton.jpg'}
 };
-let index=0,answers=Array(questions.length).fill(null);
-const app=document.getElementById('app'),bar=document.getElementById('bar'),step=document.getElementById('step'),scoreText=document.getElementById('scoreText');
+let index=0,answers=Array(questions.length).fill(null),timerId=null;
+const app=document.getElementById('app'),bar=document.getElementById('bar'),step=document.getElementById('step'),timerText=document.getElementById('timer'),scoreText=document.getElementById('scoreText');
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function startTimer(){
+  stopTimer();
+  let seconds=20;
+  timerText.textContent=`${seconds} seconds`;
+  timerId=setInterval(()=>{
+    seconds--;
+    timerText.textContent=`${seconds} seconds`;
+    if(seconds<=0){
+      stopTimer();
+      if(index<questions.length-1){ index++; render(); } else { results(); }
+    }
+  },1000);
+}
 function render(){
  const q=questions[index], answered=answers.filter(a=>a!==null).length; const letters=['A','B','C','D']; step.textContent=`Question ${index+1} of ${questions.length}`; scoreText.textContent=`${answered} answered`; bar.style.width=`${answered/questions.length*100}%`;
  app.innerHTML=`<div class="meta"><span>${q.visual?'Visual identification':'Robotics fundamentals'}</span><span class="tag ${q.tricky?'show':''}">Challenge question</span></div>${q.visual?`<div class="visual"><img src="${webPhotos[q.visual].src}" alt="Robotics component for identification"></div>`:''}<h2>${q.prompt}</h2><div class="choices">${q.options.map((o,i)=>`<button class="choice ${answers[index]===i?'selected':''}" data-index="${i}" aria-pressed="${answers[index]===i}"><span class="key">${letters[i]}</span><span>${o}</span></button>`).join('')}</div><div class="actions"><button class="previous" id="previous" ${index===0?'disabled':''}>Previous</button><button class="next" id="next">${index===questions.length-1?'Finish':'Next question'}</button></div>`;
  app.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.index)));
  document.getElementById('previous').addEventListener('click',()=>{if(index>0){index--;render()}});
  document.getElementById('next').addEventListener('click',()=>{index++;index<questions.length?render():results()});
+ startTimer();
 }
 function select(pick){
- answers[index]=pick; render();
+ answers[index]=pick;
+ app.querySelectorAll('.choice').forEach((button,i)=>{
+   button.classList.toggle('selected',i===pick);
+   button.setAttribute('aria-pressed',i===pick);
+ });
+ const answered=answers.filter(a=>a!==null).length;
+ scoreText.textContent=`${answered} answered`;
+ bar.style.width=`${answered/questions.length*100}%`;
 }
-function results(){bar.style.width='100%';step.textContent='Quiz complete';scoreText.textContent=`${answers.filter(a=>a!==null).length} answered`;app.innerHTML=`<div class="result"><p class="eyebrow">Robotics Lab Practice</p><div class="score">${answers.filter(a=>a!==null).length}<small>/${questions.length}</small></div><h2>Your selections are saved for this session.</h2><p>No answers are marked right or wrong here. Use the navigation to review or change any question.</p><button class="restart" id="restart">Start again</button></div>`;document.getElementById('restart').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);render()})}
+function results(){stopTimer();timerText.textContent='Complete';bar.style.width='100%';step.textContent='Quiz complete';scoreText.textContent=`${answers.filter(a=>a!==null).length} answered`;app.innerHTML=`<div class="result"><p class="eyebrow">Robotics Lab Practice</p><div class="score">${answers.filter(a=>a!==null).length}<small>/${questions.length}</small></div><h2>Your selections are saved for this session.</h2><p>No answers are marked right or wrong here. Use the navigation to review or change any question.</p><button class="restart" id="restart">Start again</button></div>`;document.getElementById('restart').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);render()})}
 document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='4'){const b=app.querySelector(`.choice[data-index="${+e.key-1}"]`);if(b)b.click()}if(e.key==='ArrowLeft'&&index>0){index--;render()}if((e.key==='ArrowRight'||e.key==='Enter')&&document.getElementById('next'))document.getElementById('next').click()});
 render();
 </script>
