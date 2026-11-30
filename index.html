@@ -22,43 +22,33 @@
 </head>
 <body>
   <main class="shell">
-    <header><div><p class="eyebrow">Offline • Robotics Practice</p><h1>Robotics Lab Quiz</h1><p class="sub">20 core robotics questions + 10 visual component identifiers. Choose an option, change it any time, and navigate at your own pace.</p></div><div class="badge">30 questions</div></header>
-    <section class="progress-card" aria-label="Quiz progress"><div class="progress-row"><span id="step">Question 1 of 30</span><span id="scoreText">0 answered</span></div><div class="bar"><span id="bar"></span></div></section>
+    <header><div><p class="eyebrow">Offline • Robotics Practice</p><h1>Robotics Lab Quiz</h1><p class="sub">15 real component-photo questions + 5 robotics theory questions. Choose an option, change it any time, and navigate at your own pace.</p></div><div class="badge">20 questions</div></header>
+    <section class="progress-card" aria-label="Quiz progress"><div class="progress-row"><span id="step">Question 1 of 20</span><span id="scoreText">0 answered</span></div><div class="bar"><span id="bar"></span></div></section>
     <section class="card" id="app" aria-live="polite"></section>
   </main>
 <script>
 const questions = [
-  ["Which board is commonly used to begin programming physical electronics projects?",["Arduino Uno","Raspberry Pi 5","Wi-Fi router","Servo horn"],0,"Arduino Uno is a beginner-friendly microcontroller board that reads inputs and controls outputs."],
-  ["What does PWM let a microcontroller imitate?",["A steadily changing analog output","A faster internet connection","A camera image","A physical ground connection"],0,"Pulse-width modulation varies the ON time of a digital signal, useful for LED brightness and motor speed."],
-  ["Which sensor measures distance using reflected sound waves?",["Ultrasonic sensor","LDR","DHT11","IR LED"],0,"An ultrasonic module sends a sound pulse and times the echo to estimate distance."],
-  ["What is the safest reason to use a resistor with an LED?",["To limit current","To make it wireless","To increase battery voltage","To store a program"],0,"Too much current can damage an LED; a series resistor limits it."],
-  ["A servo motor is best known for controlling:",["A target angle","Room temperature","Internet packets","Soil acidity"],0,"A hobby servo moves to commanded angular positions, often around 0–180 degrees."],
-  ["Which Arduino function runs once when the board starts?",["setup()","loop()","begin()","start()"],0,"setup() runs once; loop() then repeats continuously."],
-  ["What does an LDR primarily sense?",["Light intensity","Distance by sound","Air pressure","Magnetic poles"],0,"An LDR changes resistance with light level."],
-  ["Which item should be used to switch a higher-power load using a small control signal?",["Relay module","Breadboard","Jumper wire","Push button"],0,"A relay module lets low-power electronics control an electrically isolated higher-power circuit."],
-  ["What is GND in a circuit?",["The common voltage reference","The positive battery terminal only","A programming language","An analog sensor"],0,"Ground is the shared reference point for voltages in a circuit."],
-  ["Which statement about a breadboard is true?",["It lets you prototype without soldering","It increases voltage","It stores sensor readings permanently","It is a motor driver"],0,"Breadboards make temporary electrical connections for prototyping."],
-  ["TRICKY: If `digitalRead()` reads a button wired with `INPUT_PULLUP`, what value usually means the button is pressed?",["LOW","HIGH","255","It cannot read buttons"],0,"With INPUT_PULLUP the pin is normally HIGH; pressing connects it to ground, producing LOW."],
-  ["Which component converts electrical energy into spinning movement?",["DC motor","Buzzer","Capacitor","Potentiometer"],0,"A DC motor converts electrical energy into rotational motion."],
-  ["What is the role of an H-bridge motor driver?",["Change motor direction and speed","Measure humidity","Save code permanently","Reduce LED current"],0,"An H-bridge reverses motor polarity for direction and can use PWM for speed."],
-  ["Which is an analog input example?",["Reading a potentiometer position","Turning an LED fully ON","Sending a serial message","Checking a push button"],0,"A potentiometer produces a variable voltage that an analog input can measure."],
-  ["TRICKY: Why should a motor usually not be powered directly from an Arduino output pin?",["It can draw more current than the pin can safely supply","It makes the code too long","It only runs backward","It disables USB"],0,"Motors can draw far more current and generate electrical noise, so use a driver and suitable power source."],
-  ["What does a DHT11 sensor measure?",["Temperature and humidity","Distance and speed","Light and sound","Voltage and current"],0,"The DHT11 provides digital temperature and relative-humidity readings."],
-  ["Which communication pair is commonly used between Arduino and a computer for debugging?",["Serial / USB","HDMI / VGA","NFC / RFID","GPS / GSM"],0,"Serial over USB is commonly used for code upload and Serial Monitor messages."],
-  ["TRICKY: What happens when two output pins are directly connected and one is HIGH while the other is LOW?",["A damaging short-current path can occur","They automatically average to 2.5 V","The Arduino safely ignores both","It improves PWM"],0,"Opposing driven outputs can force excessive current. Avoid connecting output pins together."],
-  ["What does an `if` statement do in a robot program?",["Runs code only when a condition is true","Repeats forever","Stores a sensor physically","Charges a battery"],0,"if statements make decisions from conditions such as distance thresholds."],
-  ["TRICKY: An ultrasonic sensor's echo time becomes longer. The object is probably:",["Farther away","Closer","Brighter","Hotter"],0,"A longer round-trip time usually means the sound traveled farther."],
-  ["Identify this component.",["Arduino Uno","Relay module","L298N motor driver","Breadboard"],0,"Arduino Uno: microcontroller board with USB connector, headers, and a main controller chip.","uno"],
-  ["Identify this component.",["HC-SR04 ultrasonic sensor","DHT11 sensor","LDR","IR receiver"],0,"HC-SR04: two circular transducers are the giveaway—one sends sound and one receives the echo.","ultra"],
-  ["Identify this component.",["Micro servo motor","DC gear motor","Buzzer","Relay"],0,"Micro servo: a small rectangular body with three wires and a white output horn.","servo"],
-  ["Identify this component.",["L298N motor driver","Arduino Nano","Relay module","Potentiometer"],0,"L298N motor driver: usually has a large black heat sink and screw terminals.","l298n"],
-  ["Identify this component.",["DHT11 temperature/humidity sensor","Ultrasonic sensor","Tactile switch","Capacitor"],0,"DHT11: small blue vented sensor body, usually with 3 or 4 pins.","dht"],
-  ["Identify this component.",["Photoresistor (LDR)","Infrared LED","Buzzer","Tilt switch"],0,"An LDR has a round striped light-sensitive face and two leads.","ldr"],
-  ["Identify this component.",["Relay module","Motor driver","Arduino Uno","Breadboard"],0,"A relay module has a chunky switching block plus screw terminals and control pins.","relay"],
-  ["Identify this component.",["Solderless breadboard","PCB perfboard","Battery holder","LCD display"],0,"A breadboard has connected hole strips for rapid circuit prototyping.","bread"],
-  ["Identify this component.",["Potentiometer","Rotary encoder","Push button","Capacitor"],0,"A potentiometer is a variable resistor with three terminals and a rotating shaft.","pot"],
-  ["Identify this component.",["Buzzer","Microphone","Push button","LED"],0,"A piezo buzzer is a small round sounder with a central opening and two pins.","buzzer"]
-].map((q,i)=>({id:i+1,prompt:q[0],options:q[1],answer:q[2],explain:q[3],visual:q[4]||null,tricky:[10,14,17,19].includes(i)}));
+  ["Which component is shown?",["Arduino Uno","Relay module","L298N motor driver","Breadboard"],0,"","uno"],
+  ["Which component is shown?",["HC-SR04 ultrasonic sensor","DHT11 sensor","PIR sensor","IR LED"],0,"","ultrasonic"],
+  ["Which component is shown?",["Micro servo motor","DC motor","Buzzer","Relay"],0,"","servo"],
+  ["Which component is shown?",["L298N motor-driver module","Arduino Nano","Relay module","Potentiometer"],0,"","l298n"],
+  ["Which component is shown?",["DHT11 temperature/humidity sensor","Ultrasonic sensor","Tactile switch","Capacitor"],0,"","dht11"],
+  ["Which component is shown?",["Solderless breadboard","PCB perfboard","Battery holder","LCD display"],0,"","breadboard"],
+  ["Which component is shown?",["Potentiometer","Rotary encoder","Push button","Capacitor"],0,"","potentiometer"],
+  ["Which component is shown?",["DC motor","Piezo buzzer","LED","Servo horn"],0,"","dc-motor"],
+  ["Which component is shown?",["Tactile switches","Transistors","Ceramic capacitors","Relay contacts"],0,"","tactile-switches"],
+  ["Which component is shown?",["LED","Photodiode","Resistor","Buzzer"],0,"","led"],
+  ["Which component is shown?",["PIR motion sensor","LDR module","Ultrasonic sensor","Relay"],0,"","pir"],
+  ["Which component is shown?",["Jumper wires","Resistor pack","Servo cables","Fiber cable"],0,"","jumper-wires"],
+  ["Which board is shown?",["Arduino Uno","Raspberry Pi","ESP32 DevKit","Arduino Mega"],0,"","arduino-iso"],
+  ["Which IC is shown?",["L298 motor-driver IC","ATmega328P","NE555 timer","ULN2003 driver"],0,"","l298-chip"],
+  ["Which component is shown?",["Push button","Rotary encoder","Micro switch","Buzzer"],0,"","pushbutton"],
+  ["What does PWM let a microcontroller imitate?",["A steadily changing analog output","A faster internet connection","A camera image","A physical ground connection"],0],
+  ["TRICKY: With `INPUT_PULLUP`, what value usually means a button is pressed?",["LOW","HIGH","255","It cannot read buttons"],0],
+  ["Why should a motor not be powered directly from an Arduino pin?",["It can draw unsafe current","It makes code too long","It only runs backward","It disables USB"],0],
+  ["What is the role of an H-bridge motor driver?",["Change motor direction and speed","Measure humidity","Save code permanently","Reduce LED current"],0],
+  ["TRICKY: A longer ultrasonic echo time usually means the object is:",["Farther away","Closer","Brighter","Hotter"],0]
+].map((q,i)=>({id:i+1,prompt:q[0],options:q[1],answer:q[2],explain:q[3]||'',visual:q[4]||null,tricky:[16,19].includes(i)}));
 
 const art = {
 uno:`<svg viewBox="0 0 440 210" role="img" aria-label="Illustration of an Arduino Uno board"><rect x="82" y="20" width="276" height="170" rx="14" fill="#1976b9"/><path d="M110 29v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13" stroke="#263846" stroke-width="8"/><rect x="101" y="55" width="72" height="52" rx="5" fill="#c7d1d8"/><rect x="192" y="67" width="84" height="77" rx="5" fill="#283541"/><text x="234" y="109" text-anchor="middle" fill="#e6f5ff" font-size="13" font-family="sans-serif">ATmega</text><circle cx="306" cy="88" r="16" fill="#fcf4bd"/><circle cx="306" cy="137" r="10" fill="#35d08d"/><text x="220" y="177" text-anchor="middle" fill="#eaf7ff" font-size="16" font-family="sans-serif" font-weight="700">ARDUINO UNO</text></svg>`,
@@ -75,22 +65,18 @@ buzzer:`<svg viewBox="0 0 440 210" role="img" aria-label="Illustration of piezo 
 // Keep the visual-identification answers hidden: illustrations contain no printed component names.
 Object.keys(art).forEach(key => { art[key] = art[key].replace(/<text[\s\S]*?<\/text>/g, ''); });
 const webPhotos = {
-  uno:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_-_R3.jpg?width=900',page:'https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg'},
-  ultra:{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/HC_SR04_Ultrasonic_sensor_1480322_3_4_HDR_Enhancer.jpg/960px-HC_SR04_Ultrasonic_sensor_1480322_3_4_HDR_Enhancer.jpg',page:'https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_sensor_1480322_3_4_HDR_Enhancer.jpg'},
-  servo:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Tower_Pro_SG90_micro_servo_motor.jpg?width=900',page:'https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg'},
-  l298n:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Inferior).png?width=900',page:'https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Inferior).png'},
-  dht:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Dht11.jpg?width=900',page:'https://commons.wikimedia.org/wiki/File:Dht11.jpg'},
-  bread:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Breadboard.png?width=900',page:'https://commons.wikimedia.org/wiki/File:Breadboard.png'},
-  pot:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Potentiometer_in_breadboard.JPG?width=900',page:'https://commons.wikimedia.org/wiki/File:Potentiometer_in_breadboard.JPG'},
-  ldr:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Photoresistor.jpg?width=900',page:'https://commons.wikimedia.org/wiki/Category:Photoresistors'},
-  relay:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Relay_module.jpg?width=900',page:'https://commons.wikimedia.org/wiki/Category:Relays'},
-  buzzer:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Piezoelectric_buzzer.jpg?width=900',page:'https://commons.wikimedia.org/wiki/Category:Buzzers'}
+  uno:{src:'images/uno.jpg'}, ultrasonic:{src:'images/ultrasonic.jpg'}, servo:{src:'images/servo.jpg'},
+  l298n:{src:'images/l298n.png'}, dht11:{src:'images/dht11.jpg'}, breadboard:{src:'images/breadboard.png'},
+  potentiometer:{src:'images/potentiometer.jpg'}, 'dc-motor':{src:'images/dc-motor.jpg'},
+  'tactile-switches':{src:'images/tactile-switches.jpg'}, led:{src:'images/led.jpg'}, pir:{src:'images/pir.jpg'},
+  'jumper-wires':{src:'images/jumper-wires.jpg'}, 'arduino-iso':{src:'images/arduino-iso.jpg'},
+  'l298-chip':{src:'images/l298-chip.jpg'}, pushbutton:{src:'images/pushbutton.jpg'}
 };
 let index=0,answers=Array(questions.length).fill(null);
 const app=document.getElementById('app'),bar=document.getElementById('bar'),step=document.getElementById('step'),scoreText=document.getElementById('scoreText');
 function render(){
  const q=questions[index], answered=answers.filter(a=>a!==null).length; const letters=['A','B','C','D']; step.textContent=`Question ${index+1} of ${questions.length}`; scoreText.textContent=`${answered} answered`; bar.style.width=`${answered/questions.length*100}%`;
- app.innerHTML=`<div class="meta"><span>${q.visual?'Visual identification':'Robotics fundamentals'}</span><span class="tag ${q.tricky?'show':''}">Challenge question</span></div>${q.visual?`<div class="visual"><img src="${webPhotos[q.visual].src}" alt="Robotics component for identification"><p class="photo-credit">Photo source: <a href="${webPhotos[q.visual].page}" target="_blank" rel="noopener">Wikimedia Commons</a></p></div>`:''}<h2>${q.prompt}</h2><div class="choices">${q.options.map((o,i)=>`<button class="choice ${answers[index]===i?'selected':''}" data-index="${i}" aria-pressed="${answers[index]===i}"><span class="key">${letters[i]}</span><span>${o}</span></button>`).join('')}</div><div class="actions"><button class="previous" id="previous" ${index===0?'disabled':''}>Previous</button><button class="next" id="next">${index===questions.length-1?'Finish':'Next question'}</button></div>`;
+ app.innerHTML=`<div class="meta"><span>${q.visual?'Visual identification':'Robotics fundamentals'}</span><span class="tag ${q.tricky?'show':''}">Challenge question</span></div>${q.visual?`<div class="visual"><img src="${webPhotos[q.visual].src}" alt="Robotics component for identification"></div>`:''}<h2>${q.prompt}</h2><div class="choices">${q.options.map((o,i)=>`<button class="choice ${answers[index]===i?'selected':''}" data-index="${i}" aria-pressed="${answers[index]===i}"><span class="key">${letters[i]}</span><span>${o}</span></button>`).join('')}</div><div class="actions"><button class="previous" id="previous" ${index===0?'disabled':''}>Previous</button><button class="next" id="next">${index===questions.length-1?'Finish':'Next question'}</button></div>`;
  app.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.index)));
  document.getElementById('previous').addEventListener('click',()=>{if(index>0){index--;render()}});
  document.getElementById('next').addEventListener('click',()=>{index++;index<questions.length?render():results()});
@@ -98,7 +84,7 @@ function render(){
 function select(pick){
  answers[index]=pick; render();
 }
-function results(){bar.style.width='100%';step.textContent='Quiz complete';scoreText.textContent=`${answers.filter(a=>a!==null).length} answered`;app.innerHTML=`<div class="result"><p class="eyebrow">Robotics Lab Practice</p><div class="score">${answers.filter(a=>a!==null).length}<small>/30</small></div><h2>Your selections are saved for this session.</h2><p>No answers are marked right or wrong here. Use the navigation to review or change any question.</p><button class="restart" id="restart">Start again</button></div>`;document.getElementById('restart').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);render()})}
+function results(){bar.style.width='100%';step.textContent='Quiz complete';scoreText.textContent=`${answers.filter(a=>a!==null).length} answered`;app.innerHTML=`<div class="result"><p class="eyebrow">Robotics Lab Practice</p><div class="score">${answers.filter(a=>a!==null).length}<small>/${questions.length}</small></div><h2>Your selections are saved for this session.</h2><p>No answers are marked right or wrong here. Use the navigation to review or change any question.</p><button class="restart" id="restart">Start again</button></div>`;document.getElementById('restart').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);render()})}
 document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='4'){const b=app.querySelector(`.choice[data-index="${+e.key-1}"]`);if(b)b.click()}if(e.key==='ArrowLeft'&&index>0){index--;render()}if((e.key==='ArrowRight'||e.key==='Enter')&&document.getElementById('next'))document.getElementById('next').click()});
 render();
 </script>
