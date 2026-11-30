@@ -38,17 +38,17 @@ const questions = [
   ["Which component is shown?",["DC motor","Piezo buzzer","LED","Servo horn"],0,"","dc-motor"],
   ["Which component is shown?",["Tactile switches","Transistors","Ceramic capacitors","Relay contacts"],0,"","tactile-switches"],
   ["Which component is shown?",["LED","Photodiode","Resistor","Buzzer"],0,"","led"],
-  ["What does PWM let a microcontroller imitate?",["A steadily changing analog output","A faster internet connection","A camera image","A physical ground connection"],0],
-  ["TRICKY: With `INPUT_PULLUP`, what value usually means a button is pressed?",["LOW","HIGH","255","It cannot read buttons"],0],
-  ["Why should a motor not be powered directly from an Arduino pin?",["It can draw unsafe current","It makes code too long","It only runs backward","It disables USB"],0],
-  ["What is the role of an H-bridge motor driver?",["Change motor direction and speed","Measure humidity","Save code permanently","Reduce LED current"],0],
-  ["TRICKY: A longer ultrasonic echo time usually means the object is:",["Farther away","Closer","Brighter","Hotter"],0],
-  ["Which Arduino function runs once when the board starts?",["setup()","loop()","begin()","start()"],0],
-  ["What does an LDR primarily sense?",["Light intensity","Distance by sound","Air pressure","Magnetic poles"],0],
-  ["What is GND in a circuit?",["The common voltage reference","The positive battery terminal only","A programming language","An analog sensor"],0],
-  ["Which is an analog input example?",["Reading a potentiometer position","Turning an LED fully ON","Sending a serial message","Checking a push button"],0],
-  ["TRICKY: What happens if two output pins are connected and one is HIGH while the other is LOW?",["A damaging short-current path can occur","They safely average voltage","Both turn into inputs","PWM improves"],0]
-].map((q,i)=>({id:i+1,prompt:q[0],options:q[1],answer:q[2],explain:q[3]||'',visual:q[4]||null,tricky:[11,14,19].includes(i)}));
+  ["Which board is used to control an Arduino robot?",["Arduino Uno","USB drive","Speaker","Battery clip"],0],
+  ["What does an ultrasonic sensor measure?",["Distance","Light","Sound volume","Temperature"],0],
+  ["What does a DHT11 sensor measure?",["Temperature and humidity","Motor speed","Distance","Voltage"],0],
+  ["What does a servo motor control?",["Angle","Air pressure","Wi-Fi","Brightness"],0],
+  ["What does PWM help control?",["LED brightness","Screen size","Battery shape","USB speed"],0],
+  ["What is a motor driver used for?",["Running a motor safely","Measuring humidity","Saving code","Showing text"],0],
+  ["What is a breadboard used for?",["Making circuits without soldering","Charging batteries","Writing code","Measuring distance"],0],
+  ["What does an LDR sense?",["Light","Distance","Heat","Sound"],0],
+  ["What is GND in a circuit?",["Common connection point","Internet connection","Positive power only","A sensor"],0],
+  ["Which Arduino function runs once at the beginning?",["setup()","loop()","start()","read()"],0]
+].map((q,i)=>({id:i+1,prompt:q[0],options:q[1],answer:q[2],explain:q[3]||'',visual:q[4]||null,tricky:false}));
 
 const art = {
 uno:`<svg viewBox="0 0 440 210" role="img" aria-label="Illustration of an Arduino Uno board"><rect x="82" y="20" width="276" height="170" rx="14" fill="#1976b9"/><path d="M110 29v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13m22 13v-13" stroke="#263846" stroke-width="8"/><rect x="101" y="55" width="72" height="52" rx="5" fill="#c7d1d8"/><rect x="192" y="67" width="84" height="77" rx="5" fill="#283541"/><text x="234" y="109" text-anchor="middle" fill="#e6f5ff" font-size="13" font-family="sans-serif">ATmega</text><circle cx="306" cy="88" r="16" fill="#fcf4bd"/><circle cx="306" cy="137" r="10" fill="#35d08d"/><text x="220" y="177" text-anchor="middle" fill="#eaf7ff" font-size="16" font-family="sans-serif" font-weight="700">ARDUINO UNO</text></svg>`,
